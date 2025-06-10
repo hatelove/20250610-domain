@@ -1,4 +1,5 @@
-﻿using WebApplication1.Enums;
+﻿using WebApplication1.CustomExceptions;
+using WebApplication1.Enums;
 
 namespace WebApplication1.Domains;
 
@@ -58,6 +59,15 @@ public class MatchScores
         {
             _matchScores = _matchScores[..^1];
             hasRemovedSemicolon = true;
+        }
+
+        if (!_matchScores.EndsWith("H"))
+        {
+            throw new UpdateMatchScoreException()
+            {
+                MatchEvent = MatchEvent.CancelHomeGoal,
+                MatchScores = _matchScores
+            };
         }
 
         _matchScores = _matchScores[..^1] + (hasRemovedSemicolon ? ";" : "");
