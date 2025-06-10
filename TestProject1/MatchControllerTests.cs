@@ -76,6 +76,17 @@ public class MatchControllerTests
         ShouldUpdateNewScoresToRepo("A");
     }
 
+    [Test]
+    public void cancel_home_goal_succeed_when_1_to_1_at_second_half()
+    {
+        GivenMatchScores("AH;");
+
+        var displayResult = _matchController.UpdateMatchScores(_defaultMatchId, MatchEvent.CancelHomeGoal);
+
+        displayResult.Should().Be("0:1 (Second Half)");
+        ShouldUpdateNewScoresToRepo("A;");
+    }
+
     private void ShouldUpdateNewScoresToRepo(string newMatchScores)
     {
         _matchRepo.Received(1).UpdateMatchScores(Arg.Is<Match>(match =>
