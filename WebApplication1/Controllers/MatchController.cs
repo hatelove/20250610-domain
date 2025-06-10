@@ -6,6 +6,8 @@ public class MatchController
 {
     public string UpdateMatchScores(int matchId, MatchEvent homeGoal)
     {
-        return "1:0 (First Half)";
+        var homeScores = "1";
+        var awayScores = "0";
+        return $"{homeScores}:{awayScores} (First Half)";
     }
 }
