@@ -1,13 +1,21 @@
 ﻿using WebApplication1.Enums;
+using WebApplication1.Repositories;
 
 namespace WebApplication1.Controllers;
 
 public class MatchController
 {
+    private readonly IMatchRepo _matchRepo;
+
+    public MatchController(IMatchRepo matchRepo)
+    {
+        _matchRepo = matchRepo;
+    }
+
     public string UpdateMatchScores(int matchId, MatchEvent homeGoal)
     {
-        var homeScores = "1";
-        var awayScores = "0";
-        return $"{homeScores}:{awayScores} (First Half)";
+        var match = _matchRepo.GetMatch(matchId);
+        match.MatchScores.HomeGoal();
+        return match.MatchScores.GetDisplayResult();
     }
 }
