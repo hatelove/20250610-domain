@@ -15,14 +15,7 @@ public class MatchController
     public string UpdateMatchScores(int matchId, MatchEvent matchEvent)
     {
         var match = _matchRepo.GetMatch(matchId);
-        if (matchEvent == MatchEvent.HomeGoal)
-        {
-            match.MatchScores.HomeGoal();
-        }
-        else
-        {
-            match.MatchScores.AwayGoal();
-        }
+        match.MatchScores.UpdateBy(matchEvent);
 
         _matchRepo.UpdateMatchScores(match);
 

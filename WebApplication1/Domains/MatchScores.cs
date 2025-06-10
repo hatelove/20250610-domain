@@ -1,4 +1,6 @@
-﻿namespace WebApplication1.Domains;
+﻿using WebApplication1.Enums;
+
+namespace WebApplication1.Domains;
 
 public class MatchScores
 {
@@ -7,11 +9,6 @@ public class MatchScores
     public MatchScores(string matchScores)
     {
         _matchScores = matchScores;
-    }
-
-    public void AwayGoal()
-    {
-        _matchScores += "A";
     }
 
     public string GetDisplayResult()
@@ -26,7 +23,27 @@ public class MatchScores
         return _matchScores;
     }
 
-    public void HomeGoal()
+    public void UpdateBy(MatchEvent matchEvent)
+    {
+        switch (matchEvent)
+        {
+            case MatchEvent.HomeGoal:
+                HomeGoal();
+                break;
+            case MatchEvent.AwayGoal:
+                AwayGoal();
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(matchEvent), matchEvent, null);
+        }
+    }
+
+    private void AwayGoal()
+    {
+        _matchScores += "A";
+    }
+
+    private void HomeGoal()
     {
         _matchScores += "H";
     }
