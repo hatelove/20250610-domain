@@ -31,6 +31,17 @@ public class MatchControllerTests
         ShouldUpdateNewScoresToRepo("H");
     }
 
+    [Test]
+    public void away_goal_when_0_to_0_at_first_half()
+    {
+        GivenMatchScores("");
+
+        var displayResult = _matchController.UpdateMatchScores(91, MatchEvent.AwayGoal);
+
+        displayResult.Should().Be("0:1 (First Half)");
+        ShouldUpdateNewScoresToRepo("A");
+    }
+
     private void ShouldUpdateNewScoresToRepo(string newMatchScores)
     {
         _matchRepo.Received(1).UpdateMatchScores(Arg.Is<Match>(match =>
