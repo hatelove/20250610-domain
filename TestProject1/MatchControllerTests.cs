@@ -13,7 +13,7 @@ public class MatchControllerTests
     [Test]
     public void home_goal_when_0_to_0_at_first_half()
     {
-        var matchRepo = NSubstitute.Substitute.For<IMatchRepo>();
+        var matchRepo = Substitute.For<IMatchRepo>();
         var matchController = new MatchController(matchRepo);
 
         matchRepo.GetMatch(91).Returns(new Match()
@@ -23,5 +23,7 @@ public class MatchControllerTests
         });
         var displayResult = matchController.UpdateMatchScores(91, MatchEvent.HomeGoal);
         displayResult.Should().Be("1:0 (First Half)");
+        matchRepo.Received(1).UpdateMatchScores(Arg.Is<Match>(match =>
+            match.MatchScores.GetMatchScores() == "H"));
     }
 }

@@ -16,6 +16,7 @@ public class MatchController
     {
         var match = _matchRepo.GetMatch(matchId);
         match.MatchScores.HomeGoal();
+        _matchRepo.UpdateMatchScores(match);
         return match.MatchScores.GetDisplayResult();
     }
 }

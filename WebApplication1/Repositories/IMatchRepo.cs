@@ -5,4 +5,5 @@ namespace WebApplication1.Repositories;
 public interface IMatchRepo
 {
     Match GetMatch(int matchId);
+    void UpdateMatchScores(Match match);
 }

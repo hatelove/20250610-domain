@@ -16,6 +16,11 @@ public class MatchScores
         return $"{homeScores}:{awayScores} (First Half)";
     }
 
+    public string GetMatchScores()
+    {
+        return _matchScores;
+    }
+
     public void HomeGoal()
     {
         _matchScores += "H";
