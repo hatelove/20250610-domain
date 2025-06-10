@@ -6,4 +6,5 @@ public enum MatchEvent
     HomeGoal=1,
     AwayGoal=2,
     NextPeriod=3,
+    CancelHomeGoal=4,
 }

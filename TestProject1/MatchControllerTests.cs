@@ -10,6 +10,7 @@ namespace TestProject1;
 [TestFixture]
 public class MatchControllerTests
 {
+    private readonly int _defaultMatchId = 91;
     private MatchController _matchController;
     private IMatchRepo _matchRepo = null!;
 
@@ -25,7 +26,7 @@ public class MatchControllerTests
     {
         GivenMatchScores("");
 
-        var displayResult = _matchController.UpdateMatchScores(91, MatchEvent.HomeGoal);
+        var displayResult = _matchController.UpdateMatchScores(_defaultMatchId, MatchEvent.HomeGoal);
 
         displayResult.Should().Be("1:0 (First Half)");
         ShouldUpdateNewScoresToRepo("H");
@@ -36,7 +37,7 @@ public class MatchControllerTests
     {
         GivenMatchScores("");
 
-        var displayResult = _matchController.UpdateMatchScores(91, MatchEvent.AwayGoal);
+        var displayResult = _matchController.UpdateMatchScores(_defaultMatchId, MatchEvent.AwayGoal);
 
         displayResult.Should().Be("0:1 (First Half)");
         ShouldUpdateNewScoresToRepo("A");
@@ -47,10 +48,32 @@ public class MatchControllerTests
     {
         GivenMatchScores("A");
 
-        var displayResult = _matchController.UpdateMatchScores(91, MatchEvent.NextPeriod);
+        var displayResult = _matchController.UpdateMatchScores(_defaultMatchId, MatchEvent.NextPeriod);
 
         displayResult.Should().Be("0:1 (Second Half)");
         ShouldUpdateNewScoresToRepo("A;");
+    }
+
+    [Test]
+    public void home_goal_when_1_to_1_at_second_half()
+    {
+        GivenMatchScores("HA;");
+
+        var displayResult = _matchController.UpdateMatchScores(_defaultMatchId, MatchEvent.HomeGoal);
+
+        displayResult.Should().Be("2:1 (Second Half)");
+        ShouldUpdateNewScoresToRepo("HA;H");
+    }
+
+    [Test]
+    public void cancel_home_goal_succeed_when_1_to_1_at_first_half()
+    {
+        GivenMatchScores("AH");
+
+        var displayResult = _matchController.UpdateMatchScores(_defaultMatchId, MatchEvent.CancelHomeGoal);
+
+        displayResult.Should().Be("0:1 (First Half)");
+        ShouldUpdateNewScoresToRepo("A");
     }
 
     private void ShouldUpdateNewScoresToRepo(string newMatchScores)
@@ -61,9 +84,9 @@ public class MatchControllerTests
 
     private void GivenMatchScores(string matchScores)
     {
-        _matchRepo.GetMatch(91).Returns(new Match()
+        _matchRepo.GetMatch(_defaultMatchId).Returns(new Match()
         {
-            Id = 91,
+            Id = _defaultMatchId,
             MatchScores = new MatchScores(matchScores) //"" means 0:0
         });
     }
