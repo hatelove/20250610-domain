@@ -55,22 +55,23 @@ public class MatchScores
     private void CancelHomeGoal()
     {
         var hasRemovedSemicolon = false;
-        if (_matchScores.EndsWith(';'))
+        var originalMatchScores = _matchScores;
+        if (originalMatchScores.EndsWith(';'))
         {
-            _matchScores = _matchScores[..^1];
+            originalMatchScores = originalMatchScores[..^1];
             hasRemovedSemicolon = true;
         }
 
-        if (!_matchScores.EndsWith("H"))
+        if (!originalMatchScores.EndsWith("H"))
         {
             throw new UpdateMatchScoreException()
             {
                 MatchEvent = MatchEvent.CancelHomeGoal,
-                MatchScores = _matchScores
+                MatchScores = _matchScores,
             };
         }
 
-        _matchScores = _matchScores[..^1] + (hasRemovedSemicolon ? ";" : "");
+        _matchScores = originalMatchScores[..^1] + (hasRemovedSemicolon ? ";" : "");
     }
 
     private void HomeGoal()
