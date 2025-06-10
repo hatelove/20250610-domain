@@ -99,6 +99,17 @@ public class MatchControllerTests
                                 && exception.MatchScores == "AHA");
     }
 
+    [Test]
+    public void cancel_home_goal_fail_when_1_to_2_at_second_half()
+    {
+        GivenMatchScores("AHA;");
+
+        Action action = () => _matchController.UpdateMatchScores(_defaultMatchId, MatchEvent.CancelHomeGoal);
+        action.Should().Throw<UpdateMatchScoreException>()
+            .Where(exception => exception.MatchEvent == MatchEvent.CancelHomeGoal
+                                && exception.MatchScores == "AHA;");
+    }
+
     private void ShouldUpdateNewScoresToRepo(string newMatchScores)
     {
         _matchRepo.Received(1).UpdateMatchScores(Arg.Is<Match>(match =>
