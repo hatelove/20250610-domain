@@ -42,6 +42,17 @@ public class MatchControllerTests
         ShouldUpdateNewScoresToRepo("A");
     }
 
+    [Test]
+    public void next_period_when_0_to_1_at_first_half()
+    {
+        GivenMatchScores("A");
+
+        var displayResult = _matchController.UpdateMatchScores(91, MatchEvent.NextPeriod);
+
+        displayResult.Should().Be("0:1 (Second Half)");
+        ShouldUpdateNewScoresToRepo("A;");
+    }
+
     private void ShouldUpdateNewScoresToRepo(string newMatchScores)
     {
         _matchRepo.Received(1).UpdateMatchScores(Arg.Is<Match>(match =>
