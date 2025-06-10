@@ -15,7 +15,8 @@ public class MatchScores
     {
         var homeScores = _matchScores.Count(c => c == 'H');
         var awayScores = _matchScores.Count(c => c == 'A');
-        return $"{homeScores}:{awayScores} (First Half)";
+        var half = _matchScores.Contains(';') ? "Second" : "First";
+        return $"{homeScores}:{awayScores} ({half} Half)";
     }
 
     public string GetMatchScores()
@@ -33,6 +34,10 @@ public class MatchScores
             case MatchEvent.AwayGoal:
                 AwayGoal();
                 break;
+            case MatchEvent.NextPeriod:
+                NextPeriod();
+                break;
+            case MatchEvent.None:
             default:
                 throw new ArgumentOutOfRangeException(nameof(matchEvent), matchEvent, null);
         }
@@ -46,5 +51,10 @@ public class MatchScores
     private void HomeGoal()
     {
         _matchScores += "H";
+    }
+
+    private void NextPeriod()
+    {
+        _matchScores += ";";
     }
 }
