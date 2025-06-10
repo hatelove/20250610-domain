@@ -12,11 +12,20 @@ public class MatchController
         _matchRepo = matchRepo;
     }
 
-    public string UpdateMatchScores(int matchId, MatchEvent homeGoal)
+    public string UpdateMatchScores(int matchId, MatchEvent matchEvent)
     {
         var match = _matchRepo.GetMatch(matchId);
-        match.MatchScores.HomeGoal();
+        if (matchEvent == MatchEvent.HomeGoal)
+        {
+            match.MatchScores.HomeGoal();
+        }
+        else
+        {
+            match.MatchScores.AwayGoal();
+        }
+
         _matchRepo.UpdateMatchScores(match);
+
         return match.MatchScores.GetDisplayResult();
     }
 }

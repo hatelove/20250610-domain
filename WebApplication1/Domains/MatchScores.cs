@@ -9,10 +9,15 @@ public class MatchScores
         _matchScores = matchScores;
     }
 
+    public void AwayGoal()
+    {
+        _matchScores += "A";
+    }
+
     public string GetDisplayResult()
     {
         var homeScores = _matchScores.Count(c => c == 'H');
-        var awayScores = "0";
+        var awayScores = _matchScores.Count(c => c == 'A');
         return $"{homeScores}:{awayScores} (First Half)";
     }
 
