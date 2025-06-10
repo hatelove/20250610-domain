@@ -53,7 +53,14 @@ public class MatchScores
 
     private void CancelHomeGoal()
     {
-        _matchScores = _matchScores[..^1];
+        var hasRemovedSemicolon = false;
+        if (_matchScores.EndsWith(';'))
+        {
+            _matchScores = _matchScores[..^1];
+            hasRemovedSemicolon = true;
+        }
+
+        _matchScores = _matchScores[..^1] + (hasRemovedSemicolon ? ";" : "");
     }
 
     private void HomeGoal()

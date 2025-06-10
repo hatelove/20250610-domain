@@ -1,6 +1,7 @@
 ﻿using FluentAssertions;
 using NSubstitute;
 using WebApplication1.Controllers;
+using WebApplication1.CustomExceptions;
 using WebApplication1.Domains;
 using WebApplication1.Enums;
 using WebApplication1.Repositories;
@@ -85,6 +86,17 @@ public class MatchControllerTests
 
         displayResult.Should().Be("0:1 (Second Half)");
         ShouldUpdateNewScoresToRepo("A;");
+    }
+
+    [Test]
+    public void cancel_home_goal_fail_when_1_to_2_at_first_half()
+    {
+        GivenMatchScores("AHA");
+
+        Action action = () => _matchController.UpdateMatchScores(_defaultMatchId, MatchEvent.CancelHomeGoal);
+        action.Should().Throw<UpdateMatchScoreException>()
+            .Where(exception => exception.MatchEvent == MatchEvent.CancelHomeGoal
+                                && exception.MatchScores == "AHA");
     }
 
     private void ShouldUpdateNewScoresToRepo(string newMatchScores)
