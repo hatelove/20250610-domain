@@ -21,18 +21,7 @@ public class MatchController
     public string UpdateMatchResult(int matchId, MatchEvent matchEvent)
     {
         var match = _matchRepo.GetMatch(matchId);
-        switch (matchEvent)
-        {
-            case MatchEvent.HomeGoal:
-                match.MatchResult.HomeGoal();
-                break;
-            case MatchEvent.AwayGoal:
-                match.MatchResult.AwayGoal();
-                break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(matchEvent), matchEvent, null);
-        }
-
+        match.MatchResult.UpdateBy(matchEvent);
         _matchRepo.UpdateMatchResult(match);
         return match.MatchResult.GetDisplayResult();
     }
