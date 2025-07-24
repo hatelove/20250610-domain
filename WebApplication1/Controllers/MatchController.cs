@@ -1,4 +1,5 @@
-﻿using WebApplication1.Repos;
+﻿using WebApplication1.Enums;
+using WebApplication1.Repos;
 
 namespace WebApplication1.Controllers;
 
@@ -14,6 +15,14 @@ public class MatchController
     public string QueryMatchResult(int matchId)
     {
         var match = _matchRepo.GetMatch(matchId);
+        return match.MatchResult.GetDisplayResult();
+    }
+
+    public string UpdateMatchResult(int matchId, MatchEvent matchEvent)
+    {
+        var match = _matchRepo.GetMatch(matchId);
+        match.MatchResult.HomeGoal();
+        _matchRepo.UpdateMatchResult(match);
         return match.MatchResult.GetDisplayResult();
     }
 }
