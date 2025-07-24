@@ -9,17 +9,31 @@ namespace TestProject1;
 [TestFixture]
 public class MatchControllerTests
 {
+    private int _anyMatchId = 91;
+    private MatchController _matchController = null!;
+    private IMatchRepo _matchRepo = null!;
+
+    [SetUp]
+    public void SetUp()
+    {
+        _matchRepo = NSubstitute.Substitute.For<IMatchRepo>();
+        _matchController = new MatchController(_matchRepo);
+    }
+
     [Test]
     public void query_match_result_when_0_to_0_at_first_half()
     {
-        var matchRepo = NSubstitute.Substitute.For<IMatchRepo>();
-        var matchController = new MatchController(matchRepo);
-        matchRepo.GetMatch(91).Returns(new Match()
-        {
-            Id = 91,
-            MatchResult = new MatchResult(""),
-        });
-        var queryMatchResult = matchController.QueryMatchResult(91);
+        GivenMatchResultFromRepo("");
+        var queryMatchResult = _matchController.QueryMatchResult(_anyMatchId);
         queryMatchResult.Should().Be("0:0 (First Half)");
+    }
+
+    private void GivenMatchResultFromRepo(string matchResult)
+    {
+        _matchRepo.GetMatch(_anyMatchId).Returns(new Match()
+        {
+            Id = _anyMatchId,
+            MatchResult = new MatchResult(matchResult),
+        });
     }
 }

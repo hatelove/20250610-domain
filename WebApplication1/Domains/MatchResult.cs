@@ -8,4 +8,9 @@ public class MatchResult
     {
         _matchResult = matchResult;
     }
+
+    public string GetDisplayResult()
+    {
+        return "0:0 (First Half)";
+    }
 }

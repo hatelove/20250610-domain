@@ -13,6 +13,7 @@ public class MatchController
 
     public string QueryMatchResult(int matchId)
     {
-        return "0:0 (First Half)";
+        var match = _matchRepo.GetMatch(matchId);
+        return match.MatchResult.GetDisplayResult();
     }
 }
