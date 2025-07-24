@@ -3,6 +3,7 @@ using NSubstitute;
 using WebApplication1.Controllers;
 using WebApplication1.Domains;
 using WebApplication1.Enums;
+using WebApplication1.Exceptions;
 using WebApplication1.Repos;
 
 namespace TestProject1;
@@ -87,6 +88,16 @@ public class MatchControllerTests
         var displayResult = _matchController.UpdateMatchResult(_anyMatchId, MatchEvent.HomeCancel);
         displayResult.Should().Be("0:0 (First Half)");
         RepoShouldUpdateMatchResult("");
+    }
+
+    [Test]
+    public void home_cancel_fail()
+    {
+        GivenMatchResultFromRepo("HA");
+        Action action = () => _matchController.UpdateMatchResult(_anyMatchId, MatchEvent.HomeCancel);
+        action.Should().Throw<UpdateMatchResultException>()
+            .Where(exception => exception.MatchEvent == MatchEvent.HomeCancel)
+            .Where(exception => exception.OriginalMatchResult == "HA");
     }
 
     private void RepoShouldUpdateMatchResult(string expected)
