@@ -80,6 +80,15 @@ public class MatchControllerTests
         RepoShouldUpdateMatchResult("H;");
     }
 
+    [Test]
+    public void home_cancel_succeed()
+    {
+        GivenMatchResultFromRepo("H");
+        var displayResult = _matchController.UpdateMatchResult(_anyMatchId, MatchEvent.HomeCancel);
+        displayResult.Should().Be("0:0 (First Half)");
+        RepoShouldUpdateMatchResult("");
+    }
+
     private void RepoShouldUpdateMatchResult(string expected)
     {
         _matchRepo.Received(1)
