@@ -9,6 +9,11 @@ public class MatchResult
         _matchResult = matchResult;
     }
 
+    public void AwayGoal()
+    {
+        _matchResult += "A";
+    }
+
     public string GetDisplayResult()
     {
         var homeScore = _matchResult.Count(c => c == 'H');

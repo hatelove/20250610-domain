@@ -2,5 +2,6 @@
 
 public enum MatchEvent
 {
-    HomeGoal
+    HomeGoal =1,
+    AwayGoal=2,
 }

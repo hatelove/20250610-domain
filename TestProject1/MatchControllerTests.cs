@@ -62,6 +62,15 @@ public class MatchControllerTests
         RepoShouldUpdateMatchResult("H");
     }
 
+    [Test]
+    public void away_goal_when_1_to_0_at_first_half()
+    {
+        GivenMatchResultFromRepo("H");
+        var displayResult = _matchController.UpdateMatchResult(_anyMatchId, MatchEvent.AwayGoal);
+        displayResult.Should().Be("1:1 (First Half)");
+        RepoShouldUpdateMatchResult("HA");
+    }
+
     private void RepoShouldUpdateMatchResult(string expected)
     {
         _matchRepo.Received(1)
