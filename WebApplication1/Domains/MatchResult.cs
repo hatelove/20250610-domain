@@ -11,6 +11,7 @@ public class MatchResult
 
     public string GetDisplayResult()
     {
-        return "0:0 (First Half)";
+        var homeScore = _matchResult.Count(c => c == 'H');
+        return $"{homeScore}:0 (First Half)";
     }
 }
