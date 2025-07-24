@@ -36,6 +36,14 @@ public class MatchControllerTests
         queryMatchResult.Should().Be("1:0 (First Half)");
     }
 
+    [Test]
+    public void query_match_result_when_1_to_1_at_first_half()
+    {
+        GivenMatchResultFromRepo("AH");
+        var queryMatchResult = _matchController.QueryMatchResult(_anyMatchId);
+        queryMatchResult.Should().Be("1:1 (First Half)");
+    }
+
     private void GivenMatchResultFromRepo(string matchResult)
     {
         _matchRepo.GetMatch(_anyMatchId).Returns(new Match()
