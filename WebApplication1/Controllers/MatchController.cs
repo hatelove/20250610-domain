@@ -21,14 +21,18 @@ public class MatchController
     public string UpdateMatchResult(int matchId, MatchEvent matchEvent)
     {
         var match = _matchRepo.GetMatch(matchId);
-        if (matchEvent == MatchEvent.HomeGoal)
+        switch (matchEvent)
         {
-            match.MatchResult.HomeGoal();
+            case MatchEvent.HomeGoal:
+                match.MatchResult.HomeGoal();
+                break;
+            case MatchEvent.AwayGoal:
+                match.MatchResult.AwayGoal();
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(matchEvent), matchEvent, null);
         }
-        else
-        {
-            match.MatchResult.AwayGoal();
-        }
+
         _matchRepo.UpdateMatchResult(match);
         return match.MatchResult.GetDisplayResult();
     }
