@@ -13,6 +13,7 @@ public class MatchResult
     {
         var homeScore = _matchResult.Count(c => c == 'H');
         var awayScore = _matchResult.Count(c => c == 'A');
-        return $"{homeScore}:{awayScore} (First Half)";
+        var half = _matchResult.Contains(';') ? "Second" : "First";
+        return $"{homeScore}:{awayScore} ({half} Half)";
     }
 }
