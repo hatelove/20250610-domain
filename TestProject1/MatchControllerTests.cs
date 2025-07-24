@@ -91,6 +91,15 @@ public class MatchControllerTests
     }
 
     [Test]
+    public void home_cancel_succeed_when_second_half()
+    {
+        GivenMatchResultFromRepo("AHH;");
+        var displayResult = _matchController.UpdateMatchResult(_anyMatchId, MatchEvent.HomeCancel);
+        displayResult.Should().Be("1:1 (Second Half)");
+        RepoShouldUpdateMatchResult("AH;");
+    }
+
+    [Test]
     public void home_cancel_fail()
     {
         GivenMatchResultFromRepo("HA");
@@ -99,6 +108,7 @@ public class MatchControllerTests
             .Where(exception => exception.MatchEvent == MatchEvent.HomeCancel)
             .Where(exception => exception.OriginalMatchResult == "HA");
     }
+
 
     private void RepoShouldUpdateMatchResult(string expected)
     {

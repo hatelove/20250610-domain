@@ -53,9 +53,17 @@ public class MatchResult
 
     private void HomeCancel()
     {
+        var isSecondHalf = false;
+        if (_matchResult.EndsWith(";"))
+        {
+            _matchResult = _matchResult[..^1];
+            isSecondHalf = true;
+        }
+
         if (_matchResult.EndsWith("H"))
         {
             _matchResult = _matchResult[..^1];
+            _matchResult += isSecondHalf ? ";" : "";
         }
         else
         {
