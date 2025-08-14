@@ -2,6 +2,7 @@
 using NSubstitute;
 using WebApplication1.Controllers;
 using WebApplication1.Domains;
+using WebApplication1.Enums;
 using WebApplication1.Repositories;
 
 namespace TestProject1;
@@ -50,6 +51,16 @@ public class MatchControllerTests
         GivenMatchResultFromRepo("A;HA");
         var queryMatchResult = _matchController.QueryMatchResult(_anyMatchId);
         queryMatchResult.Should().Be("1:2 (Second Half)");
+    }
+
+    [Test]
+    public void home_goal()
+    {
+        GivenMatchResultFromRepo("");
+        var updateMatchResult = _matchController.UpdateMatchResult(_anyMatchId, MatchEvent.HomeGoal);
+        updateMatchResult.Should().Be("1:0 (First Half)");
+        _matchRepo.Received(1)
+            .UpdateMatchResult(Arg.Is<Match>(match => match.MatchResult.GetMatchResult() == "H"));
     }
 
     private void GivenMatchResultFromRepo(string matchResult)
