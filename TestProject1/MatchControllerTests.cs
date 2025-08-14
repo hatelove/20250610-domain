@@ -71,6 +71,16 @@ public class MatchControllerTests
         RepoShouldUpdateMatchResult("HA");
     }
 
+    [Test]
+    public void next_period()
+    {
+        GivenMatchResultFromRepo("H");
+        var updateMatchResult = _matchController.UpdateMatchResult(_anyMatchId, MatchEvent.NextPeriod);
+        updateMatchResult.Should().Be("1:0 (Second Half)");
+        RepoShouldUpdateMatchResult("H;");
+    }
+
+
     private void RepoShouldUpdateMatchResult(string newMatchResult)
     {
         _matchRepo.Received(1)
