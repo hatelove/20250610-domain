@@ -91,6 +91,15 @@ public class MatchControllerTests
     }
 
     [Test]
+    public void cancel_home_goal_succeed_when_second_half()
+    {
+        GivenMatchResultFromRepo("AH;");
+        var updateMatchResult = _matchController.UpdateMatchResult(_anyMatchId, MatchEvent.CancelHomeGoal);
+        updateMatchResult.Should().Be("0:1 (Second Half)");
+        RepoShouldUpdateMatchResult("A;");
+    }
+
+    [Test]
     public void cancel_home_goal_fail()
     {
         GivenMatchResultFromRepo("A");
