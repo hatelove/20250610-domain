@@ -1,4 +1,5 @@
 ﻿using WebApplication1.Enums;
+using WebApplication1.Exceptions;
 
 namespace WebApplication1.Domains;
 
@@ -53,7 +54,18 @@ public class MatchResult
 
     private void CancelHomeGoal()
     {
-        _matchResult = _matchResult[..^1];
+        if (_matchResult.EndsWith('H'))
+        {
+            _matchResult = _matchResult[..^1];
+        }
+        else
+        {
+            throw new UpdateMatchResultException()
+            {
+                MatchEvent = MatchEvent.CancelHomeGoal,
+                OriginalMatchResult = _matchResult
+            };
+        }
     }
 
     private void HomeGoal()

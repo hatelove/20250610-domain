@@ -3,6 +3,7 @@ using NSubstitute;
 using WebApplication1.Controllers;
 using WebApplication1.Domains;
 using WebApplication1.Enums;
+using WebApplication1.Exceptions;
 using WebApplication1.Repositories;
 
 namespace TestProject1;
@@ -81,12 +82,23 @@ public class MatchControllerTests
     }
 
     [Test]
-    public void cancel_home_goal()
+    public void cancel_home_goal_succeed()
     {
         GivenMatchResultFromRepo("H");
         var updateMatchResult = _matchController.UpdateMatchResult(_anyMatchId, MatchEvent.CancelHomeGoal);
         updateMatchResult.Should().Be("0:0 (First Half)");
         RepoShouldUpdateMatchResult("");
+    }
+
+    [Test]
+    public void cancel_home_goal_fail()
+    {
+        GivenMatchResultFromRepo("A");
+        Action action = () => _matchController.UpdateMatchResult(_anyMatchId, MatchEvent.CancelHomeGoal);
+        action.Should()
+            .Throw<UpdateMatchResultException>()
+            .Where(exception => exception.MatchEvent == MatchEvent.CancelHomeGoal)
+            .Where(exception => exception.OriginalMatchResult == "A");
     }
 
 
