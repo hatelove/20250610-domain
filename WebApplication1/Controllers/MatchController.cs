@@ -14,7 +14,6 @@ public class MatchController
     public string QueryMatchResult(int matchId)
     {
         var match = _matchRepo.GetMatch(matchId);
-        // match.MatchResult
         return match.MatchResult.DisplayResult();
     }
 }
