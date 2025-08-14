@@ -37,6 +37,9 @@ public class MatchResult
             case MatchEvent.NextPeriod:
                 NextPeriod();
                 break;
+            case MatchEvent.CancelHomeGoal:
+                CancelHomeGoal();
+                break;
             case MatchEvent.None:
             default:
                 throw new ArgumentOutOfRangeException(nameof(matchEvent), matchEvent, null);
@@ -46,6 +49,11 @@ public class MatchResult
     private void AwayGoal()
     {
         _matchResult += "A";
+    }
+
+    private void CancelHomeGoal()
+    {
+        _matchResult = _matchResult[..^1];
     }
 
     private void HomeGoal()

@@ -80,6 +80,15 @@ public class MatchControllerTests
         RepoShouldUpdateMatchResult("H;");
     }
 
+    [Test]
+    public void cancel_home_goal()
+    {
+        GivenMatchResultFromRepo("H");
+        var updateMatchResult = _matchController.UpdateMatchResult(_anyMatchId, MatchEvent.CancelHomeGoal);
+        updateMatchResult.Should().Be("0:0 (First Half)");
+        RepoShouldUpdateMatchResult("");
+    }
+
 
     private void RepoShouldUpdateMatchResult(string newMatchResult)
     {
